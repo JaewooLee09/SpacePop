@@ -1,0 +1,41 @@
+{
+    "manifest_version": 3,
+    "name": "SpacePop",
+    "version": "0.0.1",
+    "description": "Press Space to preview hovered link.",
+    "permissions": [
+        "declarativeNetRequest",
+        "storage",
+        "activeTab"
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "declarative_net_request": {
+        "rule_resources": [
+            {
+                "id": "remove-headers",
+                "enabled": true,
+                "path": "rules.json"
+            }
+        ]
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ],
+            "run_at": "document_idle",
+            "all_frames": true
+        }
+    ]
+}

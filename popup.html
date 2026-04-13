@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="header">
+        <h2>SpacePop</h2>
+    </div>
+    <div class="content">
+        <div class="domain-info">
+            <span id="current-domain">...</span>
+        </div>
+        <div class="toggle-container">
+            <span>이 사이트에서 팝업 활성화</span>
+            <label class="switch">
+                <input type="checkbox" id="toggle-site">
+                <span class="switch-slider round"></span>
+            </label>
+        </div>
+        <hr>
+        <div class="toggle-container">
+            <span>마우스 자동 팝업</span>
+            <label class="switch">
+                <input type="checkbox" id="toggle-hover">
+                <span class="switch-slider round"></span>
+            </label>
+        </div>
+        <div id="hover-settings" style="display: none;">
+            <div class="hover-delay-header">
+                <span>대기 시간 (0.5~3.5초)</span>
+                <span id="hover-delay-value" class="delay-value">2.0초</span>
+            </div>
+            <input type="range" id="hover-delay-slider" min="0.5" max="3.5" step="0.5" value="2.0" class="range-slider">
+        </div>
+        <hr>
+        <div class="blocked-list">
+            <h4>차단된 사이트 목록</h4>
+            <ul id="blocked-domains"></ul>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
